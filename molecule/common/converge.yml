@@ -18,6 +18,7 @@
             dest: /root/.bashrc
             owner: root
             group: root
+        common_sysctl_file: /etc/sysctl.d/99-ansible-common.conf
         common_sysctl_overwrite:
           fs.inotify.max_user_watches: 524288
         common_shell_extra_commands:

@@ -3,6 +3,7 @@
   ansible.posix.sysctl:
     name: "{{ item.key }}"
     value: "{{ item.value }}"
+    sysctl_file: "{{ common_sysctl_file | default(omit, true) }}"
     sysctl_set: true
     state: present
     reload: true

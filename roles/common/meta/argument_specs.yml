@@ -1,0 +1,80 @@
+---
+argument_specs:
+  main:
+    short_description: Configure common system settings
+    options:
+      common_timezone:
+        type: str
+        default: ''
+      common_cron_jobs:
+        type: list
+        elements: dict
+        default: []
+        options:
+          name:
+            type: str
+            required: true
+          user:
+            type: str
+          minute:
+            type: str
+          hour:
+            type: str
+          day:
+            type: str
+          month:
+            type: str
+          weekday:
+            type: str
+          special_time:
+            type: str
+          job:
+            type: str
+            required: true
+          state:
+            type: str
+            choices:
+              - present
+              - absent
+      common_sysctl_file:
+        type: str
+        default: /etc/sysctl.d/99-ansible-common.conf
+      common_sysctl_overwrite:
+        type: dict
+        default: {}
+      common_bash_extra_aliases:
+        type: list
+        elements: dict
+        default: []
+        options:
+          alias:
+            type: str
+            required: true
+          command:
+            type: str
+            required: true
+          dest:
+            type: str
+          owner:
+            type: str
+          group:
+            type: str
+          state:
+            type: str
+            choices:
+              - present
+              - absent
+      common_shell_extra_commands:
+        type: list
+        elements: dict
+        default: []
+        options:
+          name:
+            type: str
+          cmd:
+            type: str
+            required: true
+          chdir:
+            type: str
+          creates:
+            type: str

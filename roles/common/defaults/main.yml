@@ -6,6 +6,7 @@ common_timezone: ''
 common_cron_jobs: []
 
 # SYSCTL
+common_sysctl_file: /etc/sysctl.d/99-ansible-common.conf
 common_sysctl_overwrite: {}
 
 # BASH extra aliases

@@ -32,7 +32,10 @@ common_cron_jobs:
 
 ### System
 
+Target sysctl drop-in file (defaults to `/etc/sysctl.d/99-ansible-common.conf`; set to `''` to fall back to `ansible.posix.sysctl`'s default `/etc/sysctl.conf`). Sysctl tasks are skipped on `docker`, `lxc`, and `openvz` containers.
+
 ```yaml
+common_sysctl_file: /etc/sysctl.d/99-ansible-common.conf
 common_sysctl_overwrite:
   # Increase the amount of inotify watchers
   fs.inotify.max_user_watches: 524288
